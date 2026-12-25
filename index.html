@@ -29,8 +29,8 @@ table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:le
   <nav class="nav">
     <button class="active" data-page="dashboard"><span>▦</span>Painel financeiro</button>
     <button data-page="tenants"><span>♙</span>Inquilinos</button>
-    <button data-page="charges"><span>▤</span>Aluguéis do mês</button>
-    <button data-page="payments"><span>↙</span>Baixa de pagamentos</button>
+    <button data-page="charges"><span>▤</span>Aluguéis do Mês</button>
+    <button data-page="payments"><span>↙</span>Baixa de Pagamentos</button>
     <button data-page="rooms"><span>⌂</span>Quartos / Kits</button>
   </nav>
   <div class="side-note">Seus dados ficam salvos neste navegador. Faça cópias de segurança usando a opção Exportar dados.</div>
@@ -38,54 +38,54 @@ table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:le
 <main>
   <div class="syncbar"><span id="syncDot" class="syncdot"></span><span id="syncText">Aguardando conexão segura...</span><span id="userEmail" style="margin-left:auto"></span><button id="logoutBtn" class="secondary small hidden" onclick="logout()">Sair</button></div>
   <header class="top">
-    <div><h1 id="pageTitle">Painel financeiro</h1><p id="pageSubtitle">Acompanhe recebimentos, pendências e ocupação.</p></div>
+    <div><h1 id="pageTitle">Painel Financeiro</h1><p id="pageSubtitle">Acompanhe Recebimentos, Pendências e Ocupação.</p></div>
     <div class="top-actions"><button class="secondary" onclick="exportData()">⇩ Exportar dados</button><button class="danger" onclick="resetSystem()">Zerar todo o sistema</button><button class="primary" onclick="openQuickAdd()">＋ Novo cadastro</button></div>
   </header>
 
   <section id="dashboard" class="section active">
     <div class="cards">
       <div class="metric"><div class="label">TOTAL RECEBIDO</div><div class="value green" id="mReceived">R$ 0,00</div><div class="hint">Pagamentos registrados</div></div>
-      <div class="metric"><div class="label">TOTAL EM ATRASO</div><div class="value red" id="mLate">R$ 0,00</div><div class="hint">Cobranças vencidas em aberto</div></div>
-      <div class="metric"><div class="label">A RECEBER</div><div class="value blue" id="mToReceive">R$ 0,00</div><div class="hint">Saldo de todas as cobranças</div></div>
-      <div class="metric"><div class="label">INQUILINOS ATIVOS</div><div class="value" id="mTenants">0</div><div class="hint">Contratos ativos</div></div>
-      <div class="metric"><div class="label">QUARTOS DISPONÍVEIS</div><div class="value" id="mAvailable">0</div><div class="hint" id="roomHint">0 cadastrados</div></div>
+      <div class="metric"><div class="label">TOTAL EM ATRASO</div><div class="value red" id="mLate">R$ 0,00</div><div class="hint">Cobranças Vencidas em Aberto</div></div>
+      <div class="metric"><div class="label">A RECEBER</div><div class="value blue" id="mToReceive">R$ 0,00</div><div class="hint">Saldo de Todas as Cobranças</div></div>
+      <div class="metric"><div class="label">INQUILINOS ATIVOS</div><div class="value" id="mTenants">0</div><div class="hint">Contratos Ativos</div></div>
+      <div class="metric"><div class="label">QUARTOS DISPONÍVEIS</div><div class="value" id="mAvailable">0</div><div class="hint" id="roomHint">0 Cadastrados</div></div>
     </div>
     <div class="grid2">
       <div class="panel">
-        <div class="panel-head"><h2>Resumo das cobranças</h2><span class="muted" id="monthLabel"></span></div>
+        <div class="panel-head"><h2>Resumo das Cobranças</h2><span class="muted" id="monthLabel"></span></div>
         <div class="quick">
           <div class="quick-row"><span>Pagas</span><strong id="countPaid">0</strong></div><div class="progress"><div id="barPaid" style="width:0%"></div></div>
           <div class="quick-row"><span>Parciais</span><strong id="countPartial">0</strong></div><div class="progress"><div id="barPartial" style="width:0%;background:#d99a2b"></div></div>
-          <div class="quick-row"><span>Pendentes / atrasadas</span><strong id="countOpen">0</strong></div><div class="progress"><div id="barOpen" style="width:0%;background:#cf3f4f"></div></div>
+          <div class="quick-row"><span>Pendentes / Atrasadas</span><strong id="countOpen">0</strong></div><div class="progress"><div id="barOpen" style="width:0%;background:#cf3f4f"></div></div>
         </div>
       </div>
       <div class="panel">
         <div class="panel-head"><h2>Atalhos</h2></div>
         <div class="quick">
-          <button class="primary" onclick="showPage('payments');openPayment()">＋ Registrar pagamento</button>
-          <button class="secondary" onclick="showPage('tenants');openTenant()">＋ Cadastrar inquilino</button>
-          <button class="secondary" onclick="showPage('charges');generateMonth()">Gerar cobranças do mês</button>
+          <button class="primary" onclick="showPage('payments');openPayment()">＋ Registrar Pagamento</button>
+          <button class="secondary" onclick="showPage('tenants');openTenant()">＋ Cadastrar Inquilino</button>
+          <button class="secondary" onclick="showPage('charges');generateMonth()">Gerar Cobranças do Mês</button>
         </div>
         <p class="muted" style="font-size:11px;margin:14px 0 0">Gere as cobranças no início de cada mês. O sistema evita duplicar a cobrança do mesmo kit no mesmo mês.</p>
       </div>
     </div>
     <div class="panel">
-      <div class="panel-head"><h2>Últimos pagamentos</h2><button class="secondary small" onclick="showPage('payments')">Ver todos</button></div>
+      <div class="panel-head"><h2>Últimos Pagamentos</h2><button class="secondary small" onclick="showPage('payments')">Ver todos</button></div>
       <div class="table-wrap"><table><thead><tr><th>Data</th><th>Inquilino</th><th>Referência</th><th>Forma</th><th>Valor recebido</th></tr></thead><tbody id="recentPayments"></tbody></table></div>
     </div>
   </section>
 
   <section id="tenants" class="section">
     <div class="panel">
-      <div class="panel-head"><h2>Lista de inquilinos</h2><button class="primary" onclick="openTenant()">＋ Adicionar inquilino</button></div>
-      <div class="toolbar"><input id="tenantSearch" placeholder="Buscar por nome, telefone ou kit..." oninput="renderTenants()"><select id="tenantFilter" onchange="renderTenants()"><option value="">Todas as situações</option><option>Ativo</option><option>Desocupado</option></select></div>
+      <div class="panel-head"><h2>Lista de Inquilinos</h2><button class="primary" onclick="openTenant()">＋ Adicionar Inquilino</button></div>
+      <div class="toolbar"><input id="tenantSearch" placeholder="Buscar por nome, telefone ou kit..." oninput="renderTenants()"><select id="tenantFilter" onchange="renderTenants()"><option value="">Todas as Situações</option><option>Ativo</option><option>Desocupado</option></select></div>
       <div class="table-wrap"><table><thead><tr><th>Nome</th><th>Telefone</th><th>Kit / Quarto</th><th>Aluguel</th><th>Vencimento</th><th>Situação</th><th>Ações</th></tr></thead><tbody id="tenantRows"></tbody></table></div>
     </div>
   </section>
 
   <section id="charges" class="section">
     <div class="panel">
-      <div class="panel-head"><h2>Controle mensal de aluguéis</h2><button class="primary" onclick="generateMonth()">＋ Gerar mês atual</button></div>
+      <div class="panel-head"><h2>Controle Mensal de Aluguéis</h2><button class="primary" onclick="generateMonth()">＋ Gerar Mês Atual</button></div>
       <div class="toolbar"><input id="chargeSearch" placeholder="Buscar inquilino ou kit..." oninput="renderCharges()"><input type="month" id="chargeMonth" onchange="renderCharges()"><select id="chargeStatus" onchange="renderCharges()"><option value="">Todas as situações</option><option>PAGO</option><option>PARCIAL</option><option>PENDENTE</option><option>ATRASADO</option></select></div>
       <div class="table-wrap"><table><thead><tr><th>Inquilino</th><th>Kit</th><th>Referência</th><th>Valor devido</th><th>Pago</th><th>Saldo</th><th>Vencimento</th><th>Situação</th><th>Ações</th></tr></thead><tbody id="chargeRows"></tbody></table></div>
     </div>
@@ -93,7 +93,7 @@ table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:le
 
   <section id="payments" class="section">
     <div class="panel">
-      <div class="panel-head"><h2>Baixa de pagamentos</h2><button class="primary" onclick="openPayment()">＋ Registrar recebimento</button></div>
+      <div class="panel-head"><h2>Baixa de Pagamentos</h2><button class="primary" onclick="openPayment()">＋ Registrar Recebimento</button></div>
       <div class="notice">Registre cada recebimento separadamente. Se o inquilino pagar em duas parcelas, faça duas baixas; o saldo da cobrança será atualizado automaticamente.</div>
       <div class="toolbar"><input id="paymentSearch" placeholder="Buscar por inquilino ou kit..." oninput="renderPayments()"><input type="month" id="paymentMonth" onchange="renderPayments()"></div>
       <div class="table-wrap"><table><thead><tr><th>Data</th><th>Inquilino</th><th>Referência</th><th>Forma</th><th>Observação</th><th>Valor</th><th>Ações</th></tr></thead><tbody id="paymentRows"></tbody></table></div>
@@ -102,12 +102,12 @@ table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:le
 
   <section id="rooms" class="section">
     <div class="panel">
-      <div class="panel-head"><h2>Quartos / Kits cadastrados</h2><button class="primary" onclick="openRoom()">＋ Adicionar quarto</button></div>
+      <div class="panel-head"><h2>Quartos / Kits Cadastrados</h2><button class="primary" onclick="openRoom()">＋ Adicionar Quarto</button></div>
       <div class="notice">Cadastre todos os quartos ou kits disponíveis. Ao vincular um quarto a um inquilino ativo, ele passa a aparecer como ocupado.</div>
-      <div class="table-wrap"><table><thead><tr><th>Kit / Quarto</th><th>Descrição</th><th>Valor padrão</th><th>Ocupação</th><th>Ações</th></tr></thead><tbody id="roomRows"></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Kit / Quarto</th><th>Descrição</th><th>Valor Padrão</th><th>Ocupação</th><th>Ações</th></tr></thead><tbody id="roomRows"></tbody></table></div>
     </div>
   </section>
-  <div class="footer">Gestão Kit Net • Controle local de aluguéis</div>
+  <div class="footer">Gestão Kit Net • Controle Local de Aluguéis</div>
 </main>
 </div>
 
@@ -127,7 +127,7 @@ do $$ begin
   if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'kitnet_state') then
     execute 'alter publication supabase_realtime add table public.kitnet_state';
   end if;
-end $$;</pre><p><strong>Importante:</strong> este banco é compartilhado entre todos os usuários autenticados deste projeto. Cadastre somente pessoas autorizadas. Não use a chave service_role no HTML.</p></details></div></div>
+end $$;</pre><p><strong>Importante:</strong> Este banco é compartilhado entre todos os usuários autenticados deste projeto. Cadastre somente pessoas autorizadas. Não use a chave service_role no HTML.</p></details></div></div>
 <div id="modalBack" class="modal-back hidden" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close small" onclick="closeModal()">✕ Fechar</button><div id="modalContent"></div></div></div>
 
 <script>
